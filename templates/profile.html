@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Sentiment App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <h1>Sentiment App</h1>
+        <div class="nav-links">
+            <a href="/analyze">Analyze</a>
+            <a href="/history">History</a>
+            <a href="/profile" class="active">Profile</a>
+            <a href="/login">Logout</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section class="profile-dashboard">
+            <h2>User Profile</h2>
+            
+            <div class="dashboard-grid">
+                <div class="card user-info-card">
+                    <div class="avatar-placeholder">
+                        {{ user.username[0] | upper }}
+                    </div>
+                    <h3>{{ user.username }}</h3>
+                    <p class="text-muted">{{ user.email }}</p>
+                    <p class="text-muted">Member since: {{ user.created_at.strftime('%B %Y') }}</p>
+                </div>
+
+                <div class="card stats-card">
+                    <h3>Usage Statistics</h3>
+                    <div class="stat-item">
+                        <span class="stat-label">Total Analyses:</span>
+                        <span class="stat-value">{{ total_analyses }}</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Most Common Sentiment:</span>
+                        <span class="stat-value text-muted">Loading...</span>
+                    </div>
+                </div>
+
+                <div class="card settings-card">
+                    <h3>Account Settings</h3>
+                    <form class="settings-form">
+                        <input type="password" placeholder="New Password" required>
+                        <input type="password" placeholder="Confirm New Password" required>
+                        <button type="submit" class="btn-primary">Update Password</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

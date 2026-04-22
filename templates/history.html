@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>History - Sentiment App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <h1>Sentiment App</h1>
+        <div class="nav-links">
+            <a href="/analyze">Analyze</a>
+            <a href="/history">History</a>
+            <a href="#">Profile (Coming Soon)</a>
+            <a href="/login">Logout</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section class="history-section">
+            <h2>Your Analysis History</h2>
+            
+            <div class="table-container">
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>Date & Time</th>
+                            <th>Input Text</th>
+                            <th>Sentiment</th>
+                            <th>Confidence</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in history %}
+                        <tr>
+                            <td>{{ item.timestamp.strftime('%Y-%m-%d %H:%M') }}</td>
+                            
+                            <td class="text-cell">{{ item.input_text[:50] }}{% if item.input_text|length > 50 %}...{% endif %}</td>
+                            
+                            <td><span class="badge {{ item.sentiment | lower }}">{{ item.sentiment }}</span></td>
+                            <td>{{ "%.0f"|format(item.confidence_score * 100) }}%</td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="4" style="text-align: center;">No analyses found. Go to the Analyze page to get started!</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

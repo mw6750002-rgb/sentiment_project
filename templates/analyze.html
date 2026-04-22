@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analyze Text - Sentiment App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <h1>Sentiment App</h1>
+        <div class="nav-links">
+            <a href="/analyze">Analyze</a>
+            <a href="#">History (Coming Soon)</a>
+            <a href="#">Profile (Coming Soon)</a>
+            <a href="/login">Logout</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section class="analysis-section">
+            <h2>Enter Text for Analysis</h2>
+            <form id="analyze-form">
+                <textarea id="text-input" rows="6" placeholder="Type or paste your text here..." required></textarea>
+                <button type="submit" id="analyze-btn" class="btn-primary">Analyze Sentiment</button>
+            </form>
+        </section>
+
+        <section id="results-section" class="results-section" style="display: none;">
+            <h3>Analysis Results</h3>
+            <div id="result-card" class="result-card">
+                <p><strong>Sentiment:</strong> <span id="res-sentiment"></span></p>
+                <p><strong>Confidence:</strong> <span id="res-confidence"></span>%</p>
+            </div>
+            <div class="original-text">
+                <p><strong>Your Text:</strong> <span id="res-text"></span></p>
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/analyze.js') }}"></script>
+</body>
+</html>
+</body>
+</html>
